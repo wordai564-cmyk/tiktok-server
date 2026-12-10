@@ -187,7 +187,9 @@ def cors(resp):
 
 @app.route('/')
 def root():
-    return jsonify({'ok': True, 'service': 'tiktok-dl', 'yt_dlp': getattr(yt_dlp.version, '__version__', '?')})
+    return jsonify({'ok': True, 'service': 'tiktok-dl', 'yt_dlp': getattr(yt_dlp.version, '__version__', '?'),
+                    'ocr': {'ready': bool(os.environ.get('GEMINI_API_KEY', '').strip()), 'models': GEMINI_MODELS,
+                            'used_today': DAY['n'], 'daily_limit': OCR_DAILY_LIMIT}})
 
 
 @app.route('/info')
