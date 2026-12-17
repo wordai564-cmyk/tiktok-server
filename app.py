@@ -463,6 +463,12 @@ STYLES = {
     'legal': 'Văn bản pháp lý/hợp đồng: dịch sát nghĩa từng điều khoản, dùng thuật ngữ pháp lý chuẩn, không diễn giải thêm.',
     'medical': 'Văn bản y tế: dùng thuật ngữ y khoa chuẩn; giữ nguyên tên thuốc, liều lượng, đơn vị.',
     'technical': 'Tài liệu kỹ thuật/CNTT: giữ nguyên tên lệnh, mã, biến, tên sản phẩm; dùng thuật ngữ kỹ thuật phổ biến.',
+    'science': ('Tài liệu khoa học – kỹ thuật (toán, vật lý, điện tử, hóa học, datasheet linh kiện): dịch thuật ngữ chuẩn của ngành; '
+                'GIỮ NGUYÊN và không dịch tên biến, ký hiệu, chân linh kiện và tên tín hiệu (VCC, GND, CLK, Q, J, K...), mã sản phẩm, '
+                'đơn vị đo, chữ viết tắt kỹ thuật quen dùng (Min, Typ, Max, HIGH, LOW). Mọi ký hiệu có chỉ số dưới hoặc trên, chữ Hy Lạp, '
+                'toán tử (≤ ≥ ± × ÷ ≈ ∞ √ ∑ ∫ ∂ Δ), đơn vị có tiền tố (µA, kΩ, MHz), giá trị kèm đơn vị, nhiệt độ và phương trình PHẢI viết '
+                'bằng LaTeX đặt giữa $...$, ví dụ $V_{IH}$, $t_{PLH}$, $f_{max}$, $I_{CC} \\le 4\\,\\mu\\mathrm{A}$, '
+                '$R = 10\\,\\mathrm{k}\\Omega$, $T_A = -55^{\\circ}\\mathrm{C}$, $x^{2}$, $\\Delta V$. Với bảng thông số, giữ đủ cột và hàng.'),
     'business': 'Văn phong kinh doanh, chuyên nghiệp, lịch sự.',
     'literary': 'Văn học/truyện: giữ giọng văn, sắc thái và hình ảnh; dịch mượt, tự nhiên.',
     'casual': 'Hội thoại, tin nhắn, phụ đề: tự nhiên, đời thường, ngắn gọn.',
@@ -476,7 +482,11 @@ def tr_rules(lang_code, lang_name, style):
          '(3) giữ nguyên cách xuống dòng, danh sách, bảng (dấu |), công thức toán đặt giữa $...$, số, đơn vị, ngày tháng, '
          'tên thương hiệu, mã, đường link và email; '
          '(4) viết đúng chính tả, ngữ pháp và dấu câu của %s; '
-         '(5) không giải thích, không ghi chú, không thêm định dạng markdown mới.' % lang_name]
+         '(5) không giải thích, không ghi chú, không thêm định dạng markdown mới; '
+         '(6) giữ nguyên ký hiệu toán, vật lý, điện tử, chữ Hy Lạp, đơn vị đo và công thức, không dịch và không tự sửa; '
+         '(7) văn bản gốc có thể chứa ký tự lỗi do trích xuất từ PDF hoặc Word (ví dụ £ thay cho ≤, ³ thay cho ≥, W thay cho Ω, '
+         'm thay cho µ trong ngữ cảnh đơn vị, khoảng trắng thừa trong đơn vị); hãy suy luận ký hiệu đúng theo ngữ cảnh rồi viết lại cho đúng; '
+         '(8) dạng _{...} và ^{...} trong văn bản gốc là chỉ số dưới và chỉ số trên được đánh dấu khi trích xuất, hãy giữ ý nghĩa đó.' % lang_name]
     if lang_code == 'vi':
         r.append('Khi dịch sang tiếng Việt: dùng tiếng Việt chuẩn, tự nhiên, đầy đủ dấu; tên người và địa danh tiếng Trung dùng âm Hán Việt '
                  '(ví dụ 北京 → Bắc Kinh, 习近平 → Tập Cận Bình); tên tiếng Nhật, Hàn và các nước khác dùng cách viết quen thuộc ở Việt Nam '
