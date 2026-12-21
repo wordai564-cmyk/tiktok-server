@@ -465,10 +465,10 @@ STYLES = {
     'technical': 'Tài liệu kỹ thuật/CNTT: giữ nguyên tên lệnh, mã, biến, tên sản phẩm; dùng thuật ngữ kỹ thuật phổ biến.',
     'science': ('Tài liệu khoa học – kỹ thuật (toán, vật lý, điện tử, hóa học, datasheet linh kiện): dịch thuật ngữ chuẩn của ngành; '
                 'GIỮ NGUYÊN và không dịch tên biến, ký hiệu, chân linh kiện và tên tín hiệu (VCC, GND, CLK, Q, J, K...), mã sản phẩm, '
-                'đơn vị đo, chữ viết tắt kỹ thuật quen dùng (Min, Typ, Max, HIGH, LOW). Mọi ký hiệu có chỉ số dưới hoặc trên, chữ Hy Lạp, '
-                'toán tử (≤ ≥ ± × ÷ ≈ ∞ √ ∑ ∫ ∂ Δ), đơn vị có tiền tố (µA, kΩ, MHz), giá trị kèm đơn vị, nhiệt độ và phương trình PHẢI viết '
-                'bằng LaTeX đặt giữa $...$, ví dụ $V_{IH}$, $t_{PLH}$, $f_{max}$, $I_{CC} \\le 4\\,\\mu\\mathrm{A}$, '
-                '$R = 10\\,\\mathrm{k}\\Omega$, $T_A = -55^{\\circ}\\mathrm{C}$, $x^{2}$, $\\Delta V$. Với bảng thông số, giữ đủ cột và hàng.'),
+                'chữ viết tắt kỹ thuật quen dùng (Min, Typ, Max, HIGH, LOW). Ký hiệu có chỉ số dưới hoặc trên, biểu thức và phương trình '
+                'PHẢI viết bằng LaTeX đặt giữa $...$, ví dụ $V_{IH}$, $t_{PLH}$, $f_{max}$, $I_{CC}$, $T_A$, $x^{2}$, $\\Delta V$, '
+                '$V_{CC} = V_{IH}$. Còn số, đơn vị và ký hiệu đứng riêng thì viết trực tiếp bằng chữ và ký tự Unicode, KHÔNG bọc trong $...$ '
+                '(ví dụ 2.0 V, 4 mA, 5 µA, 10 kΩ, 50 MHz, −55 °C, ≤, ≥, ±, Ω, Δ, α). Với bảng thông số, giữ đủ cột và hàng.'),
     'business': 'Văn phong kinh doanh, chuyên nghiệp, lịch sự.',
     'literary': 'Văn học/truyện: giữ giọng văn, sắc thái và hình ảnh; dịch mượt, tự nhiên.',
     'casual': 'Hội thoại, tin nhắn, phụ đề: tự nhiên, đời thường, ngắn gọn.',
@@ -479,7 +479,7 @@ def tr_rules(lang_code, lang_name, style):
     r = ['Bạn là dịch giả chuyên nghiệp, dịch chính xác, đầy đủ và tự nhiên.',
          'Quy tắc dịch: (1) dịch sát nghĩa, không bỏ sót, không thêm ý, không tóm tắt; '
          '(2) chọn nghĩa đúng theo ngữ cảnh với từ nhiều nghĩa; đại từ nhân xưng và thuật ngữ phải nhất quán từ đầu đến cuối; '
-         '(3) giữ nguyên cách xuống dòng, danh sách, bảng (dấu |), công thức toán đặt giữa $...$, số, đơn vị, ngày tháng, '
+         '(3) giữ nguyên cách xuống dòng, danh sách, bảng (mỗi hàng nằm trên một dòng, bắt đầu và kết thúc bằng dấu |), công thức toán đặt giữa $...$, số, đơn vị, ngày tháng, '
          'tên thương hiệu, mã, đường link và email; '
          '(4) viết đúng chính tả, ngữ pháp và dấu câu của %s; '
          '(5) không giải thích, không ghi chú, không thêm định dạng markdown mới; '
@@ -582,7 +582,9 @@ def translate_route():
 def tr_image_prompt(lang_code, lang_name, style='general'):
     return (tr_rules(lang_code, lang_name, style) +
             ' Hãy đọc toàn bộ chữ nhìn thấy trong ảnh (mọi ngôn ngữ, kể cả chữ viết tay) rồi dịch sang %s. '
-            'Giữ nguyên thứ tự đọc; với bảng thì mỗi hàng của bảng nằm trên đúng MỘT dòng, các ô cách nhau bằng dấu |; '
+            'Giữ nguyên thứ tự đọc. Với bảng: mỗi hàng của bảng nằm trên đúng MỘT dòng, bắt đầu và kết thúc bằng dấu |, các ô cách nhau bằng dấu |, '
+            'mọi hàng có cùng số ô; ô tiêu đề gộp nhiều cột thì lặp lại tên cho từng cột (ví dụ Giới hạn Min | Giới hạn Typ | Giới hạn Max); '
+            'ô trống để trống giữa hai dấu |; nếu một ô có nhiều dòng thì nối bằng thẻ <br>; không dùng dấu | trong nội dung ô; '
             'phần chữ đã bằng %s thì chép lại nguyên văn; chữ không đọc được thì ghi [?]; '
             'tuyệt đối không dùng dấu ** hay markdown; chỉ trả về bản dịch. '
             'Nếu ảnh không có chữ thì trả về đúng một dòng: [Không có chữ]') % (lang_name, lang_name)
